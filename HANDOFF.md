@@ -1,6 +1,6 @@
 # 奥迪 A4L WinCE 项目开发交接
 
-更新于 2026-12-26 13:08（北京时间）。本轮完成 GitHub 私有仓库发布（源码快照 487 文件，已脱敏，见 [GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)；`release/` 构建未上传）。[6.97 SD](release/SD697/CEProbe-SD697.zip) 已编译并模拟通过，未写卡、未实车。唯一待测 [IPNCM697.EXE](release/SD697/CEProbe/IPNCM697.EXE)。6.96 自启失败，高清卡顿、指腹问题未解决。
+更新于 2026-12-26 13:20（北京时间）。GitHub 私有仓库已改名为 `wincecarplay`；README 重写为项目总览；GitHub Releases 已上传最新 6.97 SD 测试包。源码快照 487 文件已脱敏，见 [GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)。[6.97 SD](release/SD697/CEProbe-SD697.zip) 已编译并模拟通过，未写卡、未实车。唯一待测 [IPNCM697.EXE](release/SD697/CEProbe/IPNCM697.EXE)。6.96 自启失败，高清卡顿、指腹问题未解决。
 
 > [6.92 续档](docs/HANDOFF_ARCHIVE_692.md) · [6.80–6.91 续档](docs/HANDOFF_ARCHIVE_680_691.md) · 详细记录只保留最近 5 版；[6.76–6.79 续档](docs/HANDOFF_ARCHIVE_676_679.md)、[6.70–6.75 续档](docs/HANDOFF_ARCHIVE_670_675.md)、[6.69 续档](docs/HANDOFF_ARCHIVE_669.md)、[6.55–6.68 交接续档](docs/HANDOFF_ARCHIVE_655_668.md)及[6.54 及以前归档](docs/HANDOFF_ARCHIVE.md)按需追溯，不作日常入口。
 
@@ -30,8 +30,9 @@
 
 ### GitHub 私有仓库 · 已发布（2026-12-26）
 
-- 当前源码快照（487 文件，约 6.2 MiB）已推到用户 GitHub 私有仓库 `wincecarplay3` 的 `main` 分支（提交信息 `CEProbe 6.97 源码快照（GitHub 发布，已脱敏）`）。记录与脱敏清单见 [GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)。
-- 未上传 `release/`、`.build/`、`.tools/`、`backup/`、`reports/`、`ref_repos/`。已脱敏：`net633/pair649.c` 的 AirPlay 私钥改全 0 占位（本地 `driver/iphone/airplay_key637.h` 仍被 .gitignore 排除）；文档中的本机用户路径改 `<USER>`、旧工作目录改 `<WORKDIR>`。快照中搜私钥字节 0 命中。
+- 用户 GitHub 私有仓库 `wincecarplay` 的 `main` 分支已含当前源码快照（487 文件，约 6.2 MiB）；记录与脱敏清单见 [GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)。
+- GitHub Releases 已上传最新 [CEProbe-SD697.zip](release/SD697/CEProbe-SD697.zip) 及 SD697 附带文件（IPNCM697.EXE、CP10.ID、QH14.TXT、QH15.TXT），tag `v6.97`。README 已改为项目总览（不再逐版说明）。
+- 仓库未上传历史 `release/`（1.1 GB）、`.build/`、`.tools/`、`backup/`、`reports/`、`ref_repos/`。已脱敏：`net633/pair649.c` 的 AirPlay 私钥改全 0 占位（本地 `driver/iphone/airplay_key637.h` 仍被 .gitignore 排除）；文档中的本机用户路径改 `<USER>`、旧工作目录改 `<WORKDIR>`。快照中搜私钥字节 0 命中。
 - 下一步：本地构建前从 `backup/github-publish-20261226/net633/pair649.c` 或 `driver/iphone/airplay_key637.h` 恢复 32 字节到 `pair649_ed_priv`。
 
 ### 6.97 SD · 已发布待实车
@@ -115,7 +116,9 @@
 
 ## 交接日志（北京时间）
 
-- **2026-12-26 13:08**：完成 GitHub 私有仓库发布（`wincecarplay3`，Private，`main`；源码快照 487 文件约 6.2 MiB，已脱敏）。快照剔除 `release/`（1.1 GB 构建，6.49+ EXE 内嵌 AirPlay 私钥）、`.build/`、`.tools/`、`backup/`、`reports/`、`ref_repos/`。脱敏：`net633/pair649.c` 的 `pair649_ed_priv[32]` 原值改全 0 占位（本地 `driver/iphone/airplay_key637.h` 保留且仍被 .gitignore 排除）；文档中本地用户路径改 `<USER>`，旧工作目录改 `<WORKDIR>`。验证：487 个上传文件搜私钥原字节/十六进制 0 命中，本地用户名/旧目录字符串 0 命中；原文件备份 `backup/github-publish-20261226/`。记录：[GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)。未改业务代码。下一步：本地构建前恢复 `pair649_ed_priv` 32 字节。
+- **2026-12-26 13:20**：按用户要求把 GitHub 私有仓库 `wincecarplay` 改名为 `wincecarplay`，远端 origin 同步改 URL；GitHub Releases 创建 `v6.97`，上传 `CEProbe-SD697.zip`、`IPNCM697.EXE`、`CP10.ID`、`QH14.TXT`、`QH15.TXT` 共 5 个资产。README.md 重写为项目总览（删除逐版本说明）。源码快照 487 文件、脱敏不变（私钥占位，不含历史 release/、.build/、.tools/）。验证：repo private=true，release 资产 SHA-256 与本地一致。
+
+- **2026-12-26 13:08**：完成 GitHub 私有仓库发布（`wincecarplay`，Private，`main`；源码快照 487 文件约 6.2 MiB，已脱敏）。快照剔除 `release/`（1.1 GB 构建，6.49+ EXE 内嵌 AirPlay 私钥）、`.build/`、`.tools/`、`backup/`、`reports/`、`ref_repos/`。脱敏：`net633/pair649.c` 的 `pair649_ed_priv[32]` 原值改全 0 占位（本地 `driver/iphone/airplay_key637.h` 保留且仍被 .gitignore 排除）；文档中本地用户路径改 `<USER>`，旧工作目录改 `<WORKDIR>`。验证：487 个上传文件搜私钥原字节/十六进制 0 命中，本地用户名/旧目录字符串 0 命中；原文件备份 `backup/github-publish-20261226/`。记录：[GITHUB_PUBLISH_20261226.md](docs/GITHUB_PUBLISH_20261226.md)。未改业务代码。下一步：本地构建前恢复 `pair649_ed_priv` 32 字节。
 
 - **2026-12-26 12:50** [QH12](release/SD696/CEProbe/QH12.TXT) 800×480 156 帧，解码/渲染 58.49/22.74 ms，全程/活跃 9.77/11.85 FPS。[QH13](release/SD696/CEProbe/QH13.TXT) 400×240 1890 帧，15.94/9.39 ms，23.31/24.71 FPS。QH11 为旧版。两次蓝牙 B，DropFull/DecErr/RenErr 均零，Boot=0,0,0,0,183。对照 [ui684.h](driver/iphone/ui684.h) 的默认 183 无法锁定冲突，未证实权限不足。低档 WinMove 96、过滤 34、Tx 25/45/25，未采集未上报接触。[touch681.h](net633/touch681.h)、[vid680.h](driver/iphone/vid680.h) 对照 WinXPlay input.cpp 和 contracts.cpp 合并移动保留边沿。DiPlay [#127 审计摘要](ref_repos/DiPlay/docs/ISSUE-AUDIT-2026-10-03.md#L122) 记录 0.2.10 复测成功，Android 启动机制不适用，未找到同车原帖。[report696.py](driver/iphone/report696.py) 修复新增行位置误判，原件仍为 CLEANUP（RuleAbsent=1、cleanupCode=0、dllRemoved=0），未改报告。旧版回归 73 项含 1 跳过。6.97 发布测试 8/8 通过（含目录缺失、创建拒绝和冲突），`.build/card697_4d85sedx`，ZIP SHA-256 `749429e8919b7cccc81d03f14e45c9756883d3b5c668a75a6b60d026162773c3`。6.96 原包未变，验收见顶部。
 
