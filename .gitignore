@@ -1,0 +1,17 @@
+.tools/
+.build/
+__pycache__/
+backup/
+reports/
+release/UdiskExeBackup-*/
+*.img
+*.jpg
+/driver/iphone/airplay_key637.h
+ref_repos/
+
+# Local test SD trust record (including interrupted writes)
+PAIR684.DAT
+PAIR684.TMP
+
+# Local PowerShell module cache (not part of the project)
+Microsoft/

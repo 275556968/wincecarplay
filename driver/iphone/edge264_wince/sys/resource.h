@@ -1,0 +1,3 @@
+#ifndef _WINCE_E264_SYS_RESOURCE_H
+#define _WINCE_E264_SYS_RESOURCE_H
+#endif

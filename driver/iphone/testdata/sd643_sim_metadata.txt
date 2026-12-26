@@ -1,0 +1,139 @@
+CEProbe 6.43 / 05AC:12A8 / iAP2 mux + interface 5 lwIP timing / SD
+oldRemoved=3 oldUnconfirmed=1
+Launcher exited; drive marker OK
+[Local NCM indicators, decimal values]
+\Windows\usbcdcncm.dll error=2
+\Windows\UsbCdcDriver.dll file=1
+\Windows\tcpip6.dll file=1
+Drivers\USB\LoadClients\Default\Default\2_13_0 open=2
+Drivers\USB\LoadClients\Default\0_0_0\2_13_0 open=2
+Drivers\USB\LoadClients\65535_65535\0_0_0\2_13_0 open=2
+Drivers\USB\LoadClients\1452\0_0_0\2_13_0 open=2
+Drivers\USB\ClientDrivers\USBCDCNCM open=2
+Comm\USBCDCNCM open=2
+WSAStartup=0 ipv6Socket=1 close=0 cleanup=0
+Empty active=66 mass=0
+selectedMode=1
+registrationStep=8 error=0
+preferred=3 preferenceVerified=1
+Finish=secondCallback armed=1 elapsedMs=1100
+complete=1 step=8 status=1 apiBytes=172 deviceBytes=32 configBytes=32
+configs=4 deviceClass=0 active=3 interfaces=2 totalBytes=62
+headerLen=9 headerType=2 profileMatch=1 lookup=1
+queryIF=0 alt=0 result=1 bytes=28 class=6 sub=1 proto=1 endpoints=3
+queryIF=1 alt=0 result=1 bytes=28 class=255 sub=254 proto=2 endpoints=2
+allDefaultIF=1 mux=1 ncm=0 ipheth=0
+scan=1 op=3 index=0 bytes=4 usbError=0 osError=0 ioCleanup=0
+cfgIndex=0 value=1 length=39 interfaces=1 muxBulk=0 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+cfgIndex=1 value=2 length=149 interfaces=3 muxBulk=0 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+cfgIndex=2 value=3 length=62 interfaces=2 muxBulk=1 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+cfgIndex=3 value=4 length=117 interfaces=3 muxBulk=1 ncmControl=0 cdcDataBulk=0 iphethBulk=1
+modeReply=4,4,3,4
+prefStage=2 prefError=0 waitMs=10 wrote5=0
+configuration=5 controls=2
+ctrlIF=2 notify=134 dataIF=3 alt=1 in=135 out=5 inMax=512 outMax=512 union=3 iad=256 association=1 bcdNCM=256 caps=187
+ntbIF=2 result=1 bytes=28 usbError=0 osError=0
+length=28 formats=3 inMaxBytes=32764 inDivisor=4 inRemainder=0 inAlign=4 outMaxBytes=32764 outDivisor=4 outRemainder=0 outAlign=4 outDatagrams=512
+ctrlIF=4 notify=0 dataIF=5 alt=1 in=136 out=6 inMax=512 outMax=512 union=5 iad=256 association=1 bcdNCM=256 caps=187
+ntbIF=4 result=1 bytes=28 usbError=0 osError=0
+length=28 formats=3 inMaxBytes=32764 inDivisor=4 inRemainder=0 inAlign=4 outMaxBytes=32764 outDivisor=4 outRemainder=0 outAlign=4 outDatagrams=512
+configuration=6 controls=2
+ctrlIF=3 notify=135 dataIF=4 alt=1 in=136 out=6 inMax=512 outMax=512 union=4 iad=256 association=1 bcdNCM=256 caps=17
+ctrlIF=5 notify=0 dataIF=6 alt=1 in=137 out=7 inMax=512 outMax=512 union=6 iad=256 association=1 bcdNCM=256 caps=17
+kitSent=1 kitResult=1 kitSSL=2 kitBytes=383 kitMs=15
+svcResult=1 connected=1 version=771 suite=49199 peer=1 tlsClosed=1 closed=1 error=0 io=0 elapsedMs=45375 deferred=0
+synResult=1 sent=1 marker=0 bytes=29 valid=1 ack=1 window=4 limit=4096 sessions=3 controlVer=1 offered=1 io=0 elapsedMs=20
+cmResult=0 kind=0 length=0 bytes=0 frames=0 ackOnly=0 repeat=0 io=0 elapsedMs=0
+idResult=0 sent=0 tx=0 rx=0 length=0 frames=0 ackOnly=0 mask=0 other=0 follow=0 rejectedCaps=0 io=0 elapsedMs=0
+authResult=1 cert=314 challenge=32 signature=64 turns=2 authIo=0 authErr=0 authMs=40
+postResult=1 postStart=1 postKind=7424 postLen=6 postIdResult=1 postIdKind=7426 postIdLen=6 postAfterKind=17152 postAfterLen=36 postMs=45210 postIO=0 postRejectMask=0 postRejectOther=0
+powerResult=1 subSent=5 subIO=0 availWired=1 availIdLen=16
+postSeqCount=1 postLastKind=17152 postLastLen=36
+postMsg0 kind=17152 len=36
+startResult=1 startLen=149 startMs=5 startIO=0 startSeqCount=1
+startMsg0 kind=20481 len=11
+ncmOpen=0 ncmBlocks=0 ncmFrames=0 ncmNs=0 ncmNa=0 ncmSyn=0 ncmMs=0 ncmErr=0
+ncmMdns=0 ncmMdnsQuery=0 ncmMdnsReply=0 ncmUdpOther=0 ncmTcpOther=0 ncmIcmpOther=0
+ncmMdnsAirplay=0 ncmMdnsRaop=0 ncmMdnsOtherName=0 ncmMdnsPtrQ=0 ncmMdnsSrvQ=0 ncmMdnsTxtQ=0 ncmMdnsAaaaQ=0 ncmMdnsOtherQ=0
+ncmMdnsServices=0 ncmMdnsCarplayCtrl=0 ncmMdnsCompanion=0 ncmMdnsNameLen=0 ncmMdnsNameHash=0
+ncmMdnsAnnounce=0
+ncmPeer=0 ncmProbeSent=0 ncmPeerNa=0 ncmEchoReply=0
+ncmStartRetry=0
+ncmTcpSynAck=0 ncmTcpEstablished=0 ncmRtspInfo=0 ncmTcpData=0
+ncmNextMethod=0 ncmNextPath=0 ncmNextLen=0
+lwMac=1 lwSyn7000=1 lwStage=5 lwAccepted=1 lwBytes=31 lwClosed=1 lwErrors=0 lwRxBlocks=7 lwStartRetry=0 lwErr=0 lwMs=45085
+lwRxPad=0 lwRxMulti=0 lwMaxFrame=105 lwTail=0 lwTailNZ=0 lwFeedErr=0 lwTx=0
+lwTailSamples=0 lwTailZero=0 lwTailPrint=0 lwTailNonAscii=0 lwTailRunZero=0
+lwFrIPv6=7 lwFrUDP=0 lwFrTCP=5 lwFrICMP6=2 lwFrOther=0 lwFrNonIP=0
+lwFrMDNS=0 lwFrMLD=0 lwFrNS=1 lwFrNA=1 lwFrRA=0 lwFrRS=0
+lwMdQuery=0 lwMdReply=0 lwMdQAirplay=0 lwMdQRaop=0 lwMdQSvc=0 lwMdQOther=0 lwMdOther=0
+lwMdOLabLen=0 lwMdOLabCnt=0 lwMdOUnderscore=0 lwMdOAlpha=0 lwMdOOtherChar=0
+lwFrOtherNHHop=0 lwFrOtherNHOpt=0 lwFrOtherNHFrag=0 lwFrOtherNHOther=0 lwFrOtherNHLast=0
+lwFrExtWalked=0 lwFrExtUDP=0 lwFrExtTCP=0 lwFrExtICMP6=0 lwFrExtOther=0 lwFrExtBad=0
+lwMdQCompanion=0 lwMdQCtrl=0 lwMdQCarplay=0 lwMdQRemoted=0 lwMdQMobdev=0
+lwClQuery=0 lwClReply=0
+lwQueued=15 lwSubmitted=15 lwFull=15 lwShortWrite=0 lwWriteError=0 lwCancelled=0
+lwNonFirst=0 lwFragHead=0 lwUnclassified=0 lwOtherAddr=0 lwOtherPort=0
+lwSaFull=1 lwNsFull=1 lwNaFull=1
+lwPhoneSeen=1 lwNsSent=1 lwNaMatch=1
+lwTFlags=524287 lwTReady=15 lwTBootMs=115 lwTReadyMs=115 lwTStartAtMs=1570 lwTStartDoneMs=1575 lwTPumpMs=115 lwTInMs=120
+lwTRxMs=125 lwTOutFullMs=120 lwTNsMs=130 lwTFrNsMs=125 lwTNaSeenMs=140 lwTNaMatchMs=140 lwTSynMs=1600
+lwTSaMs=1605 lwTAcceptedMs=1610 lwTDataMs=1615 lwTClosedMs=1620 lwTPreFirstMs=10 lwTPreIdMs=25 lwTMaxGap=1205 lwTPumpCalls=134 lwTInSubmits=23
+lwTPoll=38 lwTPollMsg=1 lwTPollTimeout=37 lwTPollError=0 lwTPollStored=1 lwTPollMore=0
+lwTPre0Ms=65 lwTPre1Ms=0 lwTPre2Ms=0 lwTPre3Ms=0 lwTPre4Ms=0 lwTPre5Ms=0 lwTPre6Ms=0 lwTPre7Ms=0 lwTPre8Ms=0 lwTPre9Ms=0 lwTPre10Ms=0 lwTPre11Ms=0 lwTPre12Ms=0 lwTPre13Ms=0 lwTPre14Ms=0 lwTPre15Ms=0
+lwTCtl0Ms=1585 lwTCtl0Kind=20481 lwTCtl0Len=11 lwTCtl1Ms=0 lwTCtl1Kind=0 lwTCtl1Len=0 lwTCtl2Ms=0 lwTCtl2Kind=0 lwTCtl2Len=0 lwTCtl3Ms=0 lwTCtl3Kind=0 lwTCtl3Len=0
+lwTNDState=3 lwTNDSeen=28 lwTNDChanges=3 lwTNDQueued=0 lwTDstAny=6 lwTDstTCP=5 lwTDst7000=5 lwTDstUDP=0 lwTDstICMP6=1
+ncmMode=1 ncmUif=4 ncmCtrlIf=0 ncmDataIf=0
+ncmMacRead=0 ncmIdMatch=0 ncmInTimeout=0 ncmOutTimeout=0
+ncmOutOk=0 ncmFirstOutMs=0 ncmFirstFrameMs=0 ncmRestore=0
+ncmInTry=0 ncmOutTry=0 ncmStage=0 ncmMacCtrlIf=0
+mac2State=0 mac4State=0 macRelation=0
+nsOk=0 echoOk=0 naSeen=0 echoSeen=0
+naMs=0 echoMs=0 peerIpChanges=0 peerMacChanges=0
+mdLocal=0 mdUncertain=0 mdSkipped=0 mdExternal=0
+mdAirplay=0 mdRaop=0 mdControl=0 mdCompanion=0
+rrA=0 rrAAAA=0 rrPtr=0 rrSrv=0 rrTxt=0
+rrOther=0 rrZero=0 rrZeroService=0 rrAddressOnly=0 rrEmpty=0
+rnPtrAirplay=0 rnPtrRaop=0 rnPtrCtrl=0 rnPtrComp=0 rnPtrSvc=0 rnPtrOther=0
+rnPtrZAirplay=0 rnPtrZRaop=0 rnPtrZCtrl=0 rnPtrZComp=0 rnPtrZSvc=0 rnPtrZOther=0
+rnSrvAirplay=0 rnSrvRaop=0 rnSrvCtrl=0 rnSrvComp=0 rnSrvSvc=0 rnSrvOther=0
+rnSrvZAirplay=0 rnSrvZRaop=0 rnSrvZCtrl=0 rnSrvZComp=0 rnSrvZSvc=0 rnSrvZOther=0
+rnOtherNames=0 rnOtherMiss=0
+rnOth1Len=0 rnOth1Hash=0 rnOth1Ptr=0 rnOth1PtrZ=0 rnOth1Srv=0 rnOth1SrvZ=0
+rnOth2Len=0 rnOth2Hash=0 rnOth2Ptr=0 rnOth2PtrZ=0 rnOth2Srv=0 rnOth2SrvZ=0
+rnOth3Len=0 rnOth3Hash=0 rnOth3Ptr=0 rnOth3PtrZ=0 rnOth3Srv=0 rnOth3SrvZ=0
+rnOth4Len=0 rnOth4Hash=0 rnOth4Ptr=0 rnOth4PtrZ=0 rnOth4Srv=0 rnOth4SrvZ=0
+rnOth5Len=0 rnOth5Hash=0 rnOth5Ptr=0 rnOth5PtrZ=0 rnOth5Srv=0 rnOth5SrvZ=0
+rnOth6Len=0 rnOth6Hash=0 rnOth6Ptr=0 rnOth6PtrZ=0 rnOth6Srv=0 rnOth6SrvZ=0
+rnOth7Len=0 rnOth7Hash=0 rnOth7Ptr=0 rnOth7PtrZ=0 rnOth7Srv=0 rnOth7SrvZ=0
+rnOth8Len=0 rnOth8Hash=0 rnOth8Ptr=0 rnOth8PtrZ=0 rnOth8Srv=0 rnOth8SrvZ=0
+ncmLinkReadyMs=125 ncmFirstStartMs=1570 ncmStartCount=1 ncmSynAny=0
+ncmFirstNsMs=0 ncmFirstPeerNaMs=140 ncmFirstSynMs=1600 ncmFirstSynPort=7000
+ncmFirstDataMs=0 ncmFirstInfoMs=0 ncmMuxCount=0 ncmMuxOverflow=0
+ncmStartAgainMs=0 ncmFirstSynLocal=0 ncmIpv4=0 ncmArp=0
+ncmRs=0 ncmRa=0 ncmMld=0 ncmDhcp6=0
+prep46=1 rootBits=2048 rootMs=0 hostMs=0 prepCertMs=0 provErr=0 rootDer=658 hostDer=671
+pair46=1 stage=7 preValid=1 devFmt=1 devBits=2048 devDer=702 attempts=3 pending=2 locked=0 pairMs=2275 remoteErr=1
+tls46=1 startSessMs=30 enableSsl=1 sessIdLen=15 tlsErr=0 tlsVer=771 tlsSuite=49199 tlsMs=70 peerKey=1 encQuery=1 encBody=297 stopSess=1 tlsClosed=1
+wipe46=1 dllWiped=1 preWiped=1 muxConns=5 muxTx=24456 muxRx=8307 muxReads=76 partialAcks=1
+controlMs=47885 controlUSB=0 controlOS=0
+linkResult=1 stage=5 io=0 tx=89 rx=1645 reads=1 flags=18
+queryResult=1 stage=4 io=0 tx=24456 rx=8307 reads=76 body=297 closed=1
+muxResult=1 muxStage=5 tx=20 rx=20 major=2 minor=0 usbError=0 osError=0
+stopSource=none stopMs=0 slot=0 stopStep=0 firstStop=0 secondStop=0
+firstSeen=1 firstMs=1100 waitStarted=1 secondSeen=1 reconnectMs=0 secondWorkMs=0
+rxIF=3 result=6 stage=5 before=0 active=1 opened=1 bytes=0 usbError=0 osError=0 ntb=0 frames=0 ipv6=0 ipv4=0 portMs=49135 inMs=1200 restore=1 after=0
+rxIF=5 result=1 stage=5 before=0 active=1 opened=1 bytes=160 usbError=0 osError=0 ntb=1 frames=1 ipv6=1 ipv4=0 portMs=60 inMs=10 restore=1 after=0
+transition=1 requestCode=1 reply=0 bytes=1 usbError=0 osError=0
+nextCallback=1 nextStatus=1 nextConfigs=6 nextActive=5 nextScan=1 nextOp=3 nextIndex=0 nextUsbError=0 nextOsError=0 nextCleanup=0
+nextModeReply=6,4,3,4
+postIndex=0 value=1 length=39 interfaces=1 muxBulk=0 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+postIndex=1 value=2 length=149 interfaces=3 muxBulk=0 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+postIndex=2 value=3 length=62 interfaces=2 muxBulk=1 ncmControl=0 cdcDataBulk=0 iphethBulk=0
+postIndex=3 value=4 length=117 interfaces=3 muxBulk=1 ncmControl=0 cdcDataBulk=0 iphethBulk=1
+postIndex=4 value=5 length=209 interfaces=6 muxBulk=1 ncmControl=1 cdcDataBulk=1 iphethBulk=0
+postIndex=5 value=6 length=264 interfaces=7 muxBulk=1 ncmControl=1 cdcDataBulk=1 iphethBulk=1
+RuleAbsent=1 cleanupCode=0
+dllRemoved=1
+IPv6 reply matching. No media session.
+[END]

@@ -1,0 +1,24 @@
+{
+  "os": [
+    6,
+    0,
+    3122
+  ],
+  "display": [
+    800,
+    480
+  ],
+  "platform": 3,
+  "arch": 5,
+  "cpu": 2577,
+  "level": [
+    4,
+    2
+  ],
+  "cores": 1,
+  "page": 4096,
+  "ram": 97267712,
+  "free": 65601536,
+  "virtual": 1071579136,
+  "folder": "\\USB Disk\\CEProbe\\"
+}

@@ -1,0 +1,156 @@
+"""Build 6.77 SD (90s window) in a private staging directory. Pure offline build; no identity material; does not deploy to any drive."""
+from pathlib import Path
+import shutil
+import tempfile
+import zipfile
+
+import build
+from build_sd665 import arm_profile, dependencies, digest
+
+
+ROOT = build.root
+BASE = ROOT / ".build"
+MARKER = ROOT / "release/CEProbe/CP10.ID"
+SD_HELPER = "IPSD677.EXE"
+SD_LAUNCHER = "IPNCM677.EXE"
+DRIVER = "IPUSB677.DLL"
+LABEL = "CEProbe 6.77 / 05AC:12A8 / cfg6 NCM 3/4 screen-decrypt + timeline + screen-meta + full-duplex + p7b-keep + 90s / SD"
+NETFLAGS = (*__import__("build_sd676").NETFLAGS, "-DNET677")
+
+
+def network_objects(stage):
+    src, units = dependencies()
+    lib = BASE / "bear46/bearssl-0.6"
+    flags = ["-ffunction-sections", "-fdata-sections", *NETFLAGS,
+             "-I", "net633", "-I", "net632", "-I", str(src / "include"),
+             "-I", str(lib / "inc"),
+             "-DNET649", "-DNET651"]
+    out = stage / "lwip_objects"
+    out.mkdir()
+    objects = []
+    for file in (src / "netif/ethernet.c", src / "core/ipv6/ip6_frag.c",
+                 *(src / "core" / (x + ".c") for x in units)):
+        obj = out / (file.stem + ".o")
+        build.compile_arm(file, obj, *flags)
+        objects.append(obj)
+    return objects, flags
+
+
+def verify(folder):
+    folder = Path(folder)
+    card = folder / "CEProbe"
+    helper = (folder / SD_HELPER).read_bytes()
+    launcher = (card / SD_LAUNCHER).read_bytes()
+    driver = (folder / DRIVER).read_bytes()
+    if not driver or helper.count(driver) != 1 or launcher.count(helper) != 1:
+        raise ValueError("6.77 embedded driver/helper mismatch")
+    marker = MARKER.read_bytes()
+    if not marker or helper.count(marker) != 1 or (card / "CP10.ID").read_bytes() != marker:
+        raise ValueError("Wrong SD marker")
+    sd = "\\Storage Card\\CEProbe\\"
+    for data, required in (
+        (launcher, [sd + SD_LAUNCHER, sd + "CP10.ID", "CEProbe 6.77 SD", r"\Temp\IPSD677.EXE"]),
+        (helper, [sd + "CP10.ID", sd + "QH00.TXT", LABEL, r"\Temp\IPUSB677.DLL",
+                  "CEProbe_A4L_677_90s",
+                  "lwS674Accepts=", "lwT675Flags=",
+                  "lwD676Flags=", "lwD676KeyReady=", "lwD676ConnIdOk=", "lwD676AvccOk=",
+                  "lwD676DecOk=", "lwD676DecFail=", "lwD676IdrFrames=", "lwD676NonIdrFrames=",
+                  "保留 SD 卡，USB 口留空", "保存报告到 SD 卡"]),
+        (driver, ["CEProbe_A4L_677_90s"]),
+    ):
+        for text in required:
+            if text.encode("utf-16le") not in data:
+                raise ValueError("Missing 6.77 marker: " + text)
+    for stale in ("CEProbe 6.76 / ", "CEProbe_A4L_676_scrdec", r"\Temp\IPUSB676.DLL",
+                  "CEProbe 6.75 / ", "CEProbe_A4L_675_timeline", r"\Temp\IPUSB675.DLL",
+                  "\\USB Disk\\", "拔 U 盘", "插回", "换盘提示"):
+        if stale.encode("utf-16le") in helper:
+            raise ValueError("Unexpected old medium/version in helper: " + stale)
+    for stale in (r"\Temp\IPSD676.EXE", "IPNCM676.EXE", "CEProbe 6.76 SD"):
+        if stale.encode("utf-16le") in launcher:
+            raise ValueError("Unexpected previous launcher marker: " + stale)
+    if b"DataStream-Output-Encryption-Key" not in driver or b"DataStream-Salt" not in driver:
+        raise ValueError("Missing 6.77 screen key derivation strings in driver")
+    return digest(card / SD_LAUNCHER), digest(folder / SD_HELPER)
+
+
+@arm_profile()
+def make():
+    if not __debug__:
+        raise RuntimeError("Assertions required")
+    bear = sorted((BASE / "bear46").glob("*.o"))
+    if len(bear) < 90:
+        raise FileNotFoundError("Existing 6.51 build cache required")
+    stage = Path(tempfile.mkdtemp(dir=BASE, prefix="card677_"))
+    objects, lwflags = network_objects(stage)
+    from build_pair46 import flags637, inc_flags
+    flags = (*flags637(), *(f"-DNEXT{n}" for n in (640, *range(642, 678))))
+    lib = BASE / "bear46/bearssl-0.6"
+    out = stage / "lwip_objects"
+    for file in (lib / "src/ec/ec_c25519_m31.c",
+                 lib / "src/symcipher/chacha20_ct.c",
+                 lib / "src/symcipher/poly1305_ctmul32.c",
+                 ROOT / "net633/pair649.c"):
+        obj = out / (file.stem + ".o")
+        build.compile_arm(file, obj, "-ffunction-sections", "-fdata-sections",
+                          "-DNET650", "-DNET651", "-DNET655", "-DNET656", "-DNET657", "-DNET658",
+                          "-DNET664", "-DNET665", "-DNET667", "-DNET669", "-DNET670", "-DNET671",
+                          "-DNET672", "-DNET673", "-DNET674", "-DNET675", "-DNET676", "-DNET677",
+                          "-I", "net633", "-I", str(lib / "inc"), "-I", str(lib / "src"))
+        objects.append(obj)
+    port = out / "port.o"
+    build.compile_arm("net633/port.c", port, *lwflags, "-Dentry=unused633")
+    objects.append(port)
+    saved = build.work
+    try:
+        build.work = stage
+        build.build("IPUSB677", *flags, *inc_flags, folder=stage, src="driver/iphone/live.c",
+                    exports=("USBDeviceAttach",), objects=bear + objects, writable=True)
+        build.embed(stage / DRIVER, "observer677")
+        media = ("-DLIVE12", "-DSD652", "-DSD655", "-DSD656", "-DSD657", "-DSD658",
+                 "-DSD659", "-DSD660", "-DSD661", "-DSD662", "-DSD663", "-DSD664",
+                 "-DSD665", "-DSD666", "-DSD667", "-DSD668", "-DSD669", "-DSD670",
+                 "-DSD671", "-DSD672", "-DSD673", "-DSD674", "-DSD675", "-DSD676",
+                 "-DSD677", *flags, "-I", str(stage))
+        build.build("IPSD677", "-DUSB_CHILD", *media, *inc_flags, folder=stage,
+                    src="probe/swap.c", objects=bear)
+        build.embed(stage / SD_HELPER, "helper677")
+        (stage / "helper677.h").rename(stage / "sd_helper677.h")
+        card = stage / "CEProbe"
+        card.mkdir()
+        build.build("IPNCM677", *media, folder=card, src="probe/swap.c")
+        shutil.copyfile(MARKER, card / "CP10.ID")
+        sd_hash, helper_hash = verify(stage)
+        drv_hash = digest(stage / DRIVER)
+
+        dest = ROOT / "release/SD677"
+        dest_card = dest / "CEProbe"
+        dest_card.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(card / SD_LAUNCHER, dest_card / SD_LAUNCHER)
+        shutil.copyfile(card / "CP10.ID", dest_card / "CP10.ID")
+        zip_path = dest / "CEProbe-SD677.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            zf.write(dest_card / SD_LAUNCHER, f"CEProbe/{SD_LAUNCHER}")
+            zf.write(dest_card / "CP10.ID", "CEProbe/CP10.ID")
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = zf.namelist()
+            assert names == [f"CEProbe/{SD_LAUNCHER}", "CEProbe/CP10.ID"], names
+            assert zf.read(f"CEProbe/{SD_LAUNCHER}") == (dest_card / SD_LAUNCHER).read_bytes()
+            assert zf.read("CEProbe/CP10.ID") == (dest_card / "CP10.ID").read_bytes()
+
+        print("EXE_PATH:", dest_card / SD_LAUNCHER)
+        print("EXE_SIZE:", (dest_card / SD_LAUNCHER).stat().st_size)
+        print("EXE_SHA256:", sd_hash)
+        print("ZIP_PATH:", zip_path)
+        print("ZIP_SIZE:", zip_path.stat().st_size)
+        print("ZIP_SHA256:", digest(zip_path))
+        print("HELPER_SHA256:", helper_hash)
+        print("DRIVER_SHA256:", drv_hash)
+        print("STAGE_DIR:", stage)
+        return stage
+    finally:
+        build.work = saved
+
+
+if __name__ == "__main__":
+    make()
