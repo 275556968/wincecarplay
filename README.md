@@ -38,7 +38,7 @@ CEProbe 是一个面向 2012 款奥迪 A4L 副厂 WinCE 6 ARM 导航主机的自
 
 ## 发布与使用
 
-最新测试包见 GitHub 的 Releases 页面。下载后解压到测试 SD 卡的 `\Storage Card\CEProbe\` 目录，按随包说明运行。完整操作步骤、当前状态与历史记录见 [HANDOFF.md](HANDOFF.md)。
+最新测试包见 GitHub 的 Releases 页面。**v6.99-generic 通用版**：把 `IPNCM698.EXE`、`CP10.ID`（ID 文件）和 `mfi-identity` 文件夹（认证文件文件夹，内含 `identity.pk8`、`certificate.p7b`）放在同一个文件夹里即可，任意目录层级都能运行。其他版本按随包说明运行。完整操作步骤、当前状态与历史记录见 [HANDOFF.md](HANDOFF.md)。
 
 ## 说明
 
