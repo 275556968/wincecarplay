@@ -1,4 +1,4 @@
-// CEProbe 3.6: Read-only extractor for RoadRover I9 video decoder & renderer DLLs.
+// CEProbe 3.6: Read-only extractor for the video decoder & renderer DLLs.
 // Copies 9 fixed binaries from \StaticStore\I9\ to \USB Disk\CEProbe\DEC_BIN\
 // with a CRC-32 manifest DM01.TXT..DM99.TXT. Never modifies car files or registry.
 typedef unsigned int U;
@@ -270,7 +270,7 @@ int entry(void) {
         if (core) pFlushFileBuffers = (PFN_FlushFileBuffers)GetProcAddressW(core, L"FlushFileBuffers");
 
         out_c(0xfeff);
-        out_line(L"CEProbe 3.6 ARM / Read-only RoadRover I9 decoder DLL extractor");
+        out_line(L"CEProbe 3.6 ARM / Read-only decoder DLL extractor");
         if (ver.size) {
             out_field(L"OS ", ver.major); out_field(L".", ver.minor);
             out_field(L" build ", ver.build); out_nl();

@@ -1,10 +1,10 @@
-# CEProbe · 奥迪 A4L 副厂 WinCE 6 导航有线 CarPlay
+# CEProbe · WinCE 6 导航有线 CarPlay
 
-CEProbe 是一个面向 2012 款奥迪 A4L 副厂 WinCE 6 ARM 导航主机的自研有线 CarPlay 接收端。项目不依赖外接盒子：车机上的 WinCE 程序直接通过 USB 连接 iPhone，完成 CarPlay 的配对、认证、会话建立以及音视频与触控传输。
+CEProbe 是一个面向 WinCE 6 ARM 导航主机的自研有线 CarPlay 接收端。项目不依赖外接盒子：车机上的 WinCE 程序直接通过 USB 连接 iPhone，完成 CarPlay 的配对、认证、会话建立以及音视频与触控传输。
 
 ## 目标设备
 
-- 2012 款奥迪 A4L 副厂 WinCE 6 ARM 导航（800×480，单 USB 口）
+- WinCE 6 ARM 导航（800×480，单 USB 口）
 - 测试 SD 卡目录：`\Storage Card\CEProbe\`
 - 目标手机：有线直连 iPhone（测试环境 iOS 27.2.1）
 - 操作约定：保留原车导航卡与原路径，不刷机；停车并保持供电测试

@@ -1,7 +1,7 @@
 # 开源 CarPlay 接收端源码与 Issue 调研分析（对标 wincecarplay）
 
 生成时间：2026-12-20
-适用目标：`<WORKDIR>`（2012 Audi A4L WinCE 6 ARM 车机，iPhone iOS 27.2.1）
+适用目标：`<WORKDIR>`（WinCE 6 ARM 车机，iPhone iOS 27.2.1）
 
 ## 1. 已下载并研读的参考项目与 Issues
 

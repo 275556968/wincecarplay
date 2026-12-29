@@ -1,4 +1,4 @@
-# CEProbe · 奥迪 A4L 副厂导航
+# CEProbe · WinCE 6 副厂导航
 
 接手开发请先读 [开发交接与当前进度](HANDOFF.md)。
 
@@ -1461,12 +1461,12 @@ python -X utf8 driver/iphone/wired_check.py reports/A4L/WC01.TXT
 
 停车后只插测试 U 盘，无需连接手机或拔盘，运行 `\USB Disk\CEProbe\DUMPDEC.EXE`，操作步骤见 [DUMPDEC.TXT](release/CEProbe/DUMPDEC.TXT)。保存清单 `DM01.TXT` 及 `DEC_BIN\` 目录下的 9 个解码与渲染组件。
 
-- 由于路畅 I9 的 `h264decdll.dll`、`BHVidRenderer.dll`、`BHSurfMgr.dll` 及 VisualOn 解码封装（`voH264Dec.dll`、`voVidDec.Dll`、`voFltVR.Dll`、`voPV.dll`、`voCCRRR.Dll`、`voMP4FR.dll`）无公开 C 头文件，[提取程序](probe/dumpdec.c) 仅只读流式拷贝这 9 个白名单 DLL（总计约 800 KiB）到 `\USB Disk\CEProbe\DEC_BIN\`，并记录各文件字节数与 IEEE CRC-32。不修改车机内置存储或注册表，不触碰 `\Storage Card`。
+- 由于该车机平台的 `h264decdll.dll`、`BHVidRenderer.dll`、`BHSurfMgr.dll` 及 VisualOn 解码封装（`voH264Dec.dll`、`voVidDec.Dll`、`voFltVR.Dll`、`voPV.dll`、`voCCRRR.Dll`、`voMP4FR.dll`）无公开 C 头文件，[提取程序](probe/dumpdec.c) 仅只读流式拷贝这 9 个白名单 DLL（总计约 800 KiB）到 `\USB Disk\CEProbe\DEC_BIN\`，并记录各文件字节数与 IEEE CRC-32。不修改车机内置存储或注册表，不触碰 `\Storage Card`。
 - 离线验证运行 `python -X utf8 test_dumpdec.py`，在两组基址下用 Unicorn ARM 模拟器覆盖 9 文件完整流式拷贝与 CRC-32 核对、缺失文件、目标已存在不覆盖、超大文件拒绝、路径守卫及写入异常场景。
 
 ## 3.5 硬件 H.264 解码与副厂播放器只读探测
 
-[3.5 实测 DC01](reports/A4L/DC01.TXT) 已备份并与 U 盘核对一致（SHA-256 `31149B285F3FB6BCDC7F0C8F0204D89F5FD7F990CE7D80E4467A1B6C2CBB02F8`）。实测确认 `HKCR\Filter`、`HKCR\DirectShow\MediaObjects` 和 `HKCR\Media Type\Extensions` 仅包含微软内置的 WMV / ASF / AVI / MPEG-1 组件，无 MP4 拆包或 H.264 DirectShow 滤镜（直接解释了 0.7 `RenderFile` 报错的原因）。同时查明该车机为路畅（RoadRover）I9 平台（`\StaticStore\I9\Manager.exe`、`\NAND FLASH\Bin_CE\Roadrover_Zone.exe`），在 `\StaticStore\I9\` 自带完整独立媒体解码与渲染栈：
+[3.5 实测 DC01](reports/A4L/DC01.TXT) 已备份并与 U 盘核对一致（SHA-256 `31149B285F3FB6BCDC7F0C8F0204D89F5FD7F990CE7D80E4467A1B6C2CBB02F8`）。实测确认 `HKCR\Filter`、`HKCR\DirectShow\MediaObjects` 和 `HKCR\Media Type\Extensions` 仅包含微软内置的 WMV / ASF / AVI / MPEG-1 组件，无 MP4 拆包或 H.264 DirectShow 滤镜（直接解释了 0.7 `RenderFile` 报错的原因）。同时查明该车机平台（`\StaticStore\I9\Manager.exe`、`\NAND FLASH\Bin_CE\Roadrover_Zone.exe`），在 `\StaticStore\I9\` 自带完整独立媒体解码与渲染栈：
 - `\StaticStore\I9\Filters\h264decdll.dll`（6 个导出函数：`h264_dec_open`、`h264_dec_header`、`h264_dec_process`、`h264_dec_surface_lock`、`h264_dec_surface_unlock`、`h264_dec_close`），直接从 `\Windows\pvr_mved1.dll` 导入 20 个 PowerVR MVED1 硬件解码接口（`PVRInitialise`、`PVRVDADecodeBegin`、`PVRVDADecodeProcessCmds`、`PVRVDADeblock*`、`PVRSurface*` 等）。
 - `\StaticStore\I9\Filters\voH264Dec.dll`（VisualOn H.264 解码封装：`voH264DecInit`/`Process`/`GetParameter`/`SetParameter`/`Uninit`），以及 `voMP4FR.dll`、`voAACDec.dll`、`mpeg4decdll.dll`、`mpeg2decdll.dll`、`wmvdecdll.dll`、`jpgdecapi.dll`。
 - `\StaticStore\I9\BHVidRenderer.dll`（18 个 `CVR_*` 视频渲染导出函数，依赖 `DDRAW.dll` 的 `DirectDrawCreate`）与 `BHSurfMgr.dll`。

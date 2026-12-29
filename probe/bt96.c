@@ -1,4 +1,4 @@
-/* BT96: One-shot read-only probe for WinCE 6 (Audi A4L / Roadrover I9).
+/* BT96: One-shot read-only probe for WinCE 6.
  *
  * Strictly read-only on system/registry/OEM flash:
  *   - NEVER writes to registry, \StaticStore\, \Windows\, or \Temp\.

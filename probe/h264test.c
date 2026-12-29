@@ -1,4 +1,4 @@
-// CEProbe 3.7: 800x480 RoadRover I9 hardware H.264 (MVED1) decode + overlay benchmark.
+// CEProbe 3.7: 800x480 hardware H.264 (MVED1) decode + overlay benchmark.
 // Read-only with respect to car storage/registry; writes only \USB Disk\CEProbe\H2xx.TXT.
 typedef unsigned int U;
 typedef unsigned short W;

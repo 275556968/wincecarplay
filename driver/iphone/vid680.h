@@ -6,7 +6,7 @@
 
    Auto-routing on first IDR (and on sps_gen change):
    - Baseline Profile (profile_idc == 66) + CAVLC (entropy_coding_mode_flag == 0):
-     Uses RoadRover I9 MVED1 hardware decode (BHVidRenderer + BHSurfMgr + h264decdll,
+     Uses MVED1 hardware decode (BHVidRenderer + BHSurfMgr + h264decdll,
      Mode-1 zero-copy with Mode-2 I420 fallback, exact rc == -11 drain loop matching H201.TXT).
      Falls back seamlessly to SW edge264 + BHVidRenderer overlay if HW open/header fails.
    - Main / High Profile (e.g. real iPhone CarPlay High@L3.1, profile_idc == 100, CABAC == 1):
